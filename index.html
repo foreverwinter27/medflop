@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedMeasure | Ahmed Spahović</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+
+    <div id="welcomeScreen" class="overlay">
+        <div class="welcome-card">
+            <div class="cute-plus-top">✚</div>
+            <div class="ambulance-emoji" id="ambulance">🚑</div>
+            <h1 class="brand-name">MedMeasure</h1>
+        <p class="tagline" data-key="welcome_sub">Neonatalna njega</p>
+            <button class="bubbly-btn start-btn" onclick="startApp()" data-key="start_btn">KRENI ➔</button>
+        </div>
+    </div>
+
+    <div id="app" class="app-container hidden">
+        <nav class="top-nav">
+            <div class="mini-brand">MedMeasure</div>
+            <div class="lang-controls">
+                <button class="bubbly-lang" onclick="toggleDarkMode()">🌙</button>
+                <button class="bubbly-lang" onclick="setLanguage('bs')">BS</button>
+                <button class="bubbly-lang" onclick="setLanguage('en')">EN</button>
+            </div>
+        </nav>
+
+        <main class="content">
+            <section class="cute-section">
+                <h3 data-key="choose_mode">Odaberi mod:</h3>
+                <div class="mode-grid">
+                    <button class="m-pill" onclick="selectMode('CPAP', this)">CPAP</button>
+                    <button class="m-pill" onclick="selectMode('PC', this)">PC</button>
+                    <button class="m-pill" onclick="selectMode('AC', this)">AC</button>
+                    <button class="m-pill" onclick="selectMode('SIMV', this)">SIMV</button>
+                    <button class="m-pill" onclick="selectMode('HFOV', this)">HFOV</button>
+                </div>
+            </section>
+
+            <section class="cute-section">
+                <h3 data-key="blood_gas_title">Krvni gasovi:</h3>
+                <div class="input-stack">
+                    <div class="inp-box"><label>pH</label><input type="number" id="phInput" step="0.01" placeholder="7.35"></div>
+                    <div class="inp-box"><label>pCO2</label><input type="number" id="pco2Input" placeholder="45"></div>
+                    <div class="inp-box"><label>pO2</label><input type="number" id="po2Input" placeholder="70"></div>
+                    <div class="inp-box"><label>SaO2 %</label><input type="number" id="sao2Input" placeholder="94"></div>
+                </div>
+            </section>
+
+            <button class="bubbly-btn analyze-btn" onclick="analiziraj()" data-key="analyze_btn">ANALIZIRAJ</button>
+            <footer class="footer-name">Developed by Ahmed Spahović</footer>
+        </main>
+    </div>
+
+    <div id="resultModal" class="modal hidden">
+        <div class="modal-card print-target">
+            <div class="modal-header">
+                <div class="plus-circle-mini">✚</div>
+                <h2 data-key="result_title">Izvještaj</h2>
+            </div>
+            
+            <div class="patient-data-summary" id="patientData"></div>
+            <div id="gasAnalysis" class="analysis-bubble"></div>
+            <div id="recommendations" class="rec-bubble"></div>
+
+            <div class="modal-actions no-print">
+                <button class="bubbly-btn export-btn" onclick="window.print()">📥</button>
+                <button class="bubbly-btn close-btn" onclick="closeModal()" data-key="close_btn">Zatvori</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
